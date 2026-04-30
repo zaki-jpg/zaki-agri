@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Kalkulator Hara + Alarm - NPK Mutiara</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e0f3e8 0%, #c8e6d9 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 24px 18px 40px 18px;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 25px 45px -12px rgba(0, 32, 16, 0.25);
+            overflow: hidden;
+        }
+
+        .welcome-section {
+            padding: 28px 24px 20px 24px;
+            background: white;
+        }
+        .greeting {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e3a2f;
+            font-family: 'Poppins', sans-serif;
+        }
+        .greeting span {
+            background: #eef5f0;
+            padding: 2px 12px 2px 8px;
+            border-radius: 40px;
+            font-size: 22px;
+            display: inline-block;
+        }
+        .user-name {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1f543e;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .user-name i {
+            font-size: 28px;
+            color: #3a9b6e;
+        }
+
+        .card {
+            background: #ffffff;
+            margin: 0 20px 24px 20px;
+            border-radius: 32px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            padding: 20px 22px;
+            border: 1px solid #eef2ef;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .card-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f3d33;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-header h2 i {
+            color: #2c7a4d;
+            font-size: 22px;
+        }
+        .date-badge {
+            font-size: 13px;
+            color: #6b8f7c;
+            background: #f0f5f2;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .weather-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f9fefb;
+            padding: 12px 16px;
+            border-radius: 28px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2b5b44;
+            border: 1px solid #e2efe8;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .weather-info:active {
+            transform: scale(0.98);
+            background: #eef5f0;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #2a5a44;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: #f5faf7;
+            border-radius: 28px;
+            padding: 6px 18px;
+            border: 1px solid #ddebe3;
+            transition: all 0.2s;
+        }
+        .input-wrapper:focus-within {
+            border-color: #3a9b6e;
+            box-shadow: 0 0 0 3px rgba(58, 155, 110, 0.2);
+            background: white;
+        }
+        .input-wrapper i {
+            color: #7ea692;
+            font-size: 18px;
+            margin-right: 12px;
+        }
+        .input-wrapper input {
+            border: none;
+            background: transparent;
+            padding: 14px 0;
+            font-size: 16px;
+            font-weight: 500;
+            width: 100%;
+            outline: none;
+            font-family: 'Inter', monospace;
+            color: #1c3b2f;
+        }
+        .unit {
+            margin-left: 8px;
+            font-weight: 500;
+            color: #548e74;
+        }
+        .result-box {
+            background: #eef6f2;
+            border-radius: 24px;
+            padding: 18px;
+            margin: 16px 0 12px 0;
+            text-align: center;
+        }
+        .result-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #547e68;
+        }
+        .result-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1f6e4a;
+            margin: 6px 0;
+        }
+        button {
+            width: 100%;
+            background: #1f6e4a;
+            border: none;
+            padding: 16px;
+            border-radius: 44px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+            box-shadow: 0 6px 14px rgba(31, 110, 74, 0.25);
+        }
+        button:active {
+            transform: scale(0.96);
+            background: #15583b;
+        }
+
+        /* ===== ALARM SECTION ===== */
+        .alarm-section {
+            background: linear-gradient(135deg, #fff9ef, #fff5e6);
+            border-radius: 32px;
+            margin: 8px 20px 24px 20px;
+            padding: 20px 22px;
+            border: 1px solid #f0e4cf;
+        }
+        .alarm-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #b86f2c;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .alarm-title i {
+            background: #fbe9ce;
+            padding: 8px;
+            border-radius: 30px;
+            font-size: 18px;
+            color: #d98c2b;
+        }
+        .time-picker {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .time-input {
+            background: #fef9f0;
+            border: 2px solid #ffe2b5;
+            border-radius: 32px;
+            padding: 12px 16px;
+            font-size: 28px;
+            font-weight: 700;
+            width: 100px;
+            text-align: center;
+            font-family: monospace;
+            outline: none;
+            color: #5a3e1f;
+        }
+        .ampm-select {
+            background: #fef9f0;
+            border: 2px solid #ffe2b5;
+            border-radius: 32px;
+            padding: 12px 16px;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            color: #5a3e1f;
+            cursor: pointer;
+        }
+        .alarm-status {
+            background: #f4ede2;
+            border-radius: 28px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .next-alarm {
+            font-size: 14px;
+            color: #8b6946;
+        }
+        .alarm-badge {
+            background: #d98c2b;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .alarm-btn {
+            background: #d98c2b;
+            box-shadow: 0 6px 14px rgba(217, 140, 43, 0.3);
+        }
+        .alarm-btn:active {
+            background: #b8721f;
+        }
+        .stop-btn {
+            background: #8b6946;
+            box-shadow: none;
+            margin-top: 8px;
+        }
+        .stop-btn:active {
+            background: #6e5437;
+        }
+
+        /* Defisiensi & Program (seperti semula) */
+        .nutrisi-section {
+            background: #fefcf5;
+            border-radius: 32px;
+            margin: 8px 20px 30px 20px;
+            padding: 18px 22px 24px 22px;
+            border: 1px solid #e9f0e6;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c5a46;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .section-title i {
+            background: #dff3e9;
+            padding: 8px;
+            border-radius: 30px;
+            font-size: 18px;
+            color: #2c7a4d;
+        }
+        .defisiensi-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .illustration-card {
+            background: #eef2ea;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .illustration-card:active {
+            transform: scale(0.98);
+            background: #e3eade;
+        }
+        .plant-illu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .plant-icon {
+            font-size: 58px;
+            color: #408e67;
+        }
+        .desc-text {
+            font-weight: 500;
+            color: #2f5e48;
+            font-size: 15px;
+            max-width: 180px;
+        }
+        .badge-def {
+            background: white;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #bf5e2c;
+        }
+        .program-list {
+            margin-top: 18px;
+            background: white;
+            border-radius: 28px;
+            padding: 8px 6px;
+        }
+        .program-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf3ef;
+            cursor: pointer;
+            border-radius: 24px;
+        }
+        .program-item:active {
+            background: #f3f9f5;
+            transform: scale(0.99);
+        }
+        .program-icon {
+            width: 44px;
+            height: 44px;
+            background: #eef5f0;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #2c7a4d;
+        }
+        .program-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f493a;
+        }
+        .program-info p {
+            font-size: 13px;
+            color: #6d8e7c;
+        }
+        .view-link {
+            margin-left: auto;
+            color: #3a9b6e;
+            font-weight: 600;
+            font-size: 13px;
+            pointer-events: none;
+        }
+        hr {
+            margin: 12px 0;
+            border: 0;
+            height: 1px;
+            background: #e2eae5;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: #8eab9b;
+            margin-top: 18px;
+            padding-bottom: 20px;
+        }
+        @media (max-width: 480px) {
+            .time-input { font-size: 22px; width: 80px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="welcome-section">
+        <div class="greeting">Selamat Datang <span>Kembali</span></div>
+        <div class="user-name">
+            <i class="fas fa-seedling"></i> NPK Mutiara
+        </div>
+    </div>
+
+    <!-- Kalkulator Hara -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-calculator"></i> Kalkulator Hara</h2>
+            <div class="date-badge" id="currentDate">Rabu, 15 Maret 2023</div>
+        </div>
+        <div class="weather-info" id="weatherBlock">
+            <i class="fas fa-cloud-sun"></i>
+            <span id="weatherText">Special Capital Region of Jakarta, Clouds 27°C</span>
+            <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 12px;"></i>
+        </div>
+        <div class="input-group">
+            <label>Luas Lahan (m²)</label>
+            <div class="input-wrapper">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="number" id="luasLahan" placeholder="Contoh: 500" value="500">
+                <span class="unit">m²</span>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Dosis Rekomendasi (kg/Ha)</label>
+            <div class="input-wrapper">
+                <i class="fas fa-flask"></i>
+                <input type="number" id="dosisPerHa" placeholder="NPK Mutiara 16-16-16" value="250">
+                <span class="unit">kg/Ha</span>
+            </div>
+        </div>
+        <div class="result-box" id="resultBox">
+            <div class="result-label">KEBUTUHAN PUPUK</div>
+            <div class="result-value" id="hasilKebutuhan">12.5 <span style="font-size: 18px;">kg</span></div>
+            <div class="result-sub">setara NPK Mutiara untuk lahan anda</div>
+        </div>
+        <button id="hitungBtn"><i class="fas fa-leaf"></i> Hitung Kebutuhan</button>
+    </div>
+
+    <!-- ================== FITUR ALARM LENGKAP ================== -->
+    <div class="alarm-section">
+        <div class="alarm-title">
+            <i class="fas fa-bell"></i> Alarm Pemupukan & Aktivitas
+        </div>
+        <div class="time-picker">
+            <input type="number" id="alarmHour" class="time-input" min="1" max="12" value="6" step="1">
+            <span style="font-size: 32px; font-weight: 700; color:#b86f2c;">:</span>
+            <input type="number" id="alarmMinute" class="time-input" min="0" max="59" value="0" step="1">
+            <select id="alarmAmPm" class="ampm-select">
+                <option value="AM">AM</option>
+                <option value="PM" selected>PM</option>
+            </select>
+        </div>
+        <div class="alarm-status">
+            <span class="next-alarm"><i class="fas fa-hourglass-half"></i> Alarm berikutnya:</span>
+            <span id="nextAlarmDisplay" class="alarm-badge" style="background:#5a7c5f;">Belum disetel</span>
+        </div>
+        <button id="setAlarmBtn" class="alarm-btn"><i class="fas fa-clock"></i> Setel Alarm</button>
+        <button id="stopAlarmBtn" class="stop-btn" style="display: none;"><i class="fas fa-stop-circle"></i> Hentikan Alarm</button>
+        <p style="font-size: 11px; color:#b87c4f; margin-top: 12px; text-align:center;"><i class="fas fa-volume-up"></i> Alarm akan berbunyi dengan suara khas + notifikasi browser</p>
+    </div>
+
+    <!-- Defisiensi Nutrisi & Program Pemupukan -->
+    <div class="nutrisi-section">
+        <div class="section-title">
+            <i class="fas fa-exclamation-triangle"></i> Defisiensi Nutrisi
+        </div>
+        <div class="defisiensi-grid">
+            <div class="illustration-card" data-def="nitrogen">
+                <div class="plant-illu">
+                    <i class="fas fa-seedling plant-icon"></i>
+                    <i class="fas fa-tint water-icon"></i>
+                </div>
+                <div class="desc-text">Daun menguning, pertumbuhan terhambat? <strong>Kekurangan Nitrogen</strong></div>
+                <div class="badge-def">⚠️ Defisit N</div>
+            </div>
+            <div class="illustration-card" data-def="pk" style="background: #f6f4ea;">
+                <div class="plant-illu">
+                    <i class="fas fa-apple-alt plant-icon" style="color:#b87c4f;"></i>
+                    <i class="fas fa-water" style="color:#7ab3c8;"></i>
+                </div>
+                <div class="desc-text">Ujung daun coklat, buah kecil → <strong>Kekurangan Kalium & Fosfor</strong></div>
+                <div class="badge-def">🍂 Defisit P,K</div>
+            </div>
+        </div>
+        <div class="section-title" style="margin-top: 12px;">
+            <i class="fas fa-calendar-alt"></i> Program Pemupukan
+        </div>
+        <div class="program-list">
+            <div class="program-item" data-program="vegetatif">
+                <div class="program-icon"><i class="fas fa-tractor"></i></div>
+                <div class="program-info"><h4>Fase Vegetatif</h4><p>NPK Mutiara 16-16-16 | 150 kg/Ha</p></div>
+                <div class="view-link">Lihat <i class="fas fa-arrow-right"></i></div>
+            </div>
+            <div class="program-item" data-program="generative">
+                <div class="program-icon"><i class="fas fa-seedling"></i></div>
+                <div class="program-info"><h4>Fase Generative</h4><p>NPK Mutiara 12-10-20 + Kalsium</p></div>
+                <div class="view-link">Lihat <i class="fas fa-arrow-right"></i></div>
+            </div>
+            <div class="program-item" data-program="lanjutan">
+                <div class="program-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="program-info"><h4>Pemupukan Berkelanjutan</h4><p>Dosis presisi & jadwal bulanan</p></div>
+                <div class="view-link">Detail <i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+        <hr>
+        <div class="footer-note">
+            <i class="fas fa-sprout"></i> Rekomendasi berdasarkan NPK Mutiara & analisis hara tanah
+        </div>
+    </div>
+</div>
+
+<script>
+    // ================== VARIABEL ALARM GLOBAL ==================
+    let alarmTimeout = null;
+    let alarmInterval = null;
+    let isAlarmRinging = false;
+    let alarmAudio = null;
+    let currentAlarmTime = null; // menyimpan waktu alarm dalam format Date
+    
+    // Fungsi membuat suara alarm (Web Audio API + fallback)
+    function playAlarmSound() {
+        if (alarmAudio) {
+            alarmAudio.pause();
+            alarmAudio = null;
+        }
+        // Menggunakan oscillator untuk suara alarm klasik (beep intermiten)
+        try {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            const audioCtx = new AudioContext();
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.value = 0.5;
+            gainNode.connect(audioCtx.destination);
+            let startTime = audioCtx.currentTime;
+            let isPlaying = true;
+            
+            function scheduleBeep() {
+                if (!isPlaying) return;
+                const osc = audioCtx.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.value = 880; // nada tinggi
+                osc.connect(gainNode);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+                // interval beep setiap 1 detik
+                alarmInterval = setTimeout(() => {
+                    if (isPlaying) scheduleBeep();
+                }, 1000);
+            }
+            scheduleBeep();
+            // Simpan fungsi stop
+            alarmAudio = {
+                stop: function() {
+                    isPlaying = false;
+                    if (alarmInterval) clearTimeout(alarmInterval);
+                    audioCtx.close().catch(e=>console.log);
+                }
+            };
+        } catch(e) {
+            // Fallback: gunakan nada sederhana dari Web Audio API alternatif
+            console.warn("Fallback beep");
+            const beep = () => {
+                if(!isAlarmRinging) return;
+                try{
+                    const audioCtx2 = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc2 = audioCtx2.createOscillator();
+                    const gain2 = audioCtx2.createGain();
+                    osc2.connect(gain2);
+                    gain2.connect(audioCtx2.destination);
+                    osc2.frequency.value = 800;
+                    gain2.gain.value = 0.4;
+                    osc2.start();
+                    osc2.stop(audioCtx2.currentTime + 0.4);
+                    setTimeout(() => { if(isAlarmRinging) beep(); }, 1100);
+                    audioCtx2.close().catch(()=>{});
+                } catch(err){}
+            };
+            beep();
+            alarmAudio = { stop: () => { isAlarmRinging = false; } };
+        }
+    }
+
+    function stopAlarm() {
+        if (alarmTimeout) {
+            clearTimeout(alarmTimeout);
+            alarmTimeout = null;
+        }
+        if (alarmAudio && alarmAudio.stop) {
+            alarmAudio.stop();
+            alarmAudio = null;
+        }
+        if (alarmInterval) {
+            clearTimeout(alarmInterval);
+            alarmInterval = null;
+        }
+        isAlarmRinging = false;
+        document.getElementById('stopAlarmBtn').style.display = 'none';
+        // update tampilan status alarm
+        const nextDisplay = document.getElementById('nextAlarmDisplay');
+        if(currentAlarmTime) {
+            const formatted = formatTime12(currentAlarmTime);
+            nextDisplay.innerText = `⏰ ${formatted}`;
+            nextDisplay.style.background = "#5a7c5f";
+        } else {
+            nextDisplay.innerText = "Belum disetel";
+            nextDisplay.style.background = "#5a7c5f";
+        }
+        // notifikasi kecil
+        alert("⏰ Alarm dihentikan. Jangan lupa pemupukan tepat waktu!");
+    }
+
+    // Fungsi memicu alarm (ring + notifikasi)
+    function triggerAlarm() {
+        if (isAlarmRinging) return;
+        isAlarmRinging = true;
+        document.getElementById('stopAlarmBtn').style.display = 'flex';
+        // Notifikasi browser
+        if (Notification.permission === "granted") {
+            new Notification("🌾 NPK Mutiara - Alarm", {
+                body: "Waktunya pemupukan! Cek kebutuhan hara tanaman Anda.",
+                icon: "https://cdn-icons-png.flaticon.com/512/1903/1903763.png",
+                vibrate: [200, 100, 200]
+            });
+        } else if (Notification.permission !== "denied") {
+            Notification.requestPermission().then(perm => {
+                if (perm === "granted") {
+                    new Notification("🌾 NPK Mutiara - Alarm", { body: "Waktunya pemupukan! Segera lakukan pengecekan." });
+                }
+            });
+        }
+        // Suara alarm
+        playAlarmSound();
+        // Alert popup (opsional sebagai pengingat)
+        alert("🔔 WAKTU ALARM! 🔔\nSudah waktunya melakukan pemupukan / pengecekan tanaman.\nTekan 'Hentikan Alarm' untuk berhenti.");
+        // juga getaran jika support vibrate
+        if (navigator.vibrate) navigator.vibrate([500, 300, 500]);
+    }
+
+    // Konversi waktu ke format 12 jam
+    function formatTime12(date) {
+        let hours = date.getHours();
+        let minutes = date.getMinutes();
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+        const minsStr = minutes < 10 ? '0'+minutes : minutes;
+        return `${hours}:${minsStr} ${ampm}`;
+    }
+
+    // Menghitung waktu berikutnya dari jam, menit, AM/PM yang dipilih user
+    function getNextAlarmDate(hour12, minute, ampm) {
+        let now = new Date();
+        let targetHour = hour12 % 12;
+        if (ampm === 'PM') targetHour += 12;
+        if (ampm === 'AM' && hour12 === 12) targetHour = 0; // 12 AM = 0
+        let targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), targetHour, minute, 0);
+        if (targetDate <= now) {
+            targetDate.setDate(targetDate.getDate() + 1);
+        }
+        return targetDate;
+    }
+
+    // Setel alarm baru
+    function setAlarm() {
+        // Hentikan alarm yang sedang berjalan
+        if (alarmTimeout) clearTimeout(alarmTimeout);
+        if (alarmAudio && alarmAudio.stop) { alarmAudio.stop(); alarmAudio = null; }
+        isAlarmRinging = false;
+        document.getElementById('stopAlarmBtn').style.display = 'none';
+        
+        let hourVal = parseInt(document.getElementById('alarmHour').value);
+        let minuteVal = parseInt(document.getElementById('alarmMinute').value);
+        let ampmVal = document.getElementById('alarmAmPm').value;
+        
+        if (isNaN(hourVal) || hourVal < 1 || hourVal > 12) hourVal = 6;
+        if (isNaN(minuteVal) || minuteVal < 0 || minuteVal > 59) minuteVal = 0;
+        
+        const alarmDate = getNextAlarmDate(hourVal, minuteVal, ampmVal);
+        currentAlarmTime = alarmDate;
+        const now = new Date();
+        const timeDiff = alarmDate.getTime() - now.getTime();
+        
+        if (timeDiff <= 0) {
+            alert("Waktu alarm sudah lewat, pilih waktu yang akan datang.");
+            return;
+        }
+        
+        alarmTimeout = setTimeout(() => {
+            triggerAlarm();
+        }, timeDiff);
+        
+        // Tampilkan informasi alarm berikutnya
+        const formatted = formatTime12(alarmDate);
+        document.getElementById('nextAlarmDisplay').innerHTML = `🔔 ${formatted}`;
+        document.getElementById('nextAlarmDisplay').style.background = "#d98c2b";
+        alert(`✅ Alarm disetel pada ${formatted}\nAlarm akan berbunyi tepat waktu.`);
+    }
+
+    // Stop alarm manual
+    function handleStopAlarm() {
+        if (alarmTimeout) {
+            clearTimeout(alarmTimeout);
+            alarmTimeout = null;
+        }
+        if (alarmAudio && alarmAudio.stop) {
+            alarmAudio.stop();
+            alarmAudio = null;
+        }
+        if (alarmInterval) clearTimeout(alarmInterval);
+        isAlarmRinging = false;
+        document.getElementById('stopAlarmBtn').style.display = 'none';
+        const nextDisplay = document.getElementById('nextAlarmDisplay');
+        if(currentAlarmTime) {
+            const formatted = formatTime12(currentAlarmTime);
+            nextDisplay.innerText = `⏰ ${formatted} (dihentikan)`;
+            nextDisplay.style.background = "#a57142";
+        } else {
+            nextDisplay.innerText = "Alarm dihentikan";
+        }
+        // Tidak menghapus currentAlarmTime agar tetap terlihat riwayat, tapi setelah stop, kita set ulang.
+        setTimeout(() => {
+            if(document.getElementById('nextAlarmDisplay').innerText.includes("dihentikan")) {
+                document.getElementById('nextAlarmDisplay').innerText = "Belum disetel";
+                document.getElementById('nextAlarmDisplay').style.background = "#5a7c5f";
+                currentAlarmTime = null;
+            }
+        }, 3000);
+    }
+
+    // ================== KALKULATOR & FITUR LAIN ==================
+    function updateDate() { document.getElementById('currentDate').innerText = "Rabu, 15 Maret 2023"; }
+    function setWeather() { document.getElementById('weatherText').innerText = "Special Capital Region of Jakarta, Clouds 27°C"; }
+    function hitungKebutuhan() {
+        let luas = parseFloat(document.getElementById('luasLahan').value) || 0;
+        let dosis = parseFloat(document.getElementById('dosisPerHa').value) || 0;
+        let kebutuhan = (luas / 10000) * dosis;
+        kebutuhan = Math.round(kebutuhan * 10) / 10;
+        document.getElementById('hasilKebutuhan').innerHTML = kebutuhan + ' <span style="font-size: 18px;">kg</span>';
+        const resultBox = document.getElementById('resultBox');
+        resultBox.style.transform = 'scale(1.01)';
+        setTimeout(() => { if(resultBox) resultBox.style.transform = ''; }, 150);
+    }
+
+    // Interaksi defisiensi & program
+    function showInteractiveMessage(title, detail) { alert(`✨ ${title}\n\n${detail}`); }
+    
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', () => {
+        updateDate(); setWeather(); hitungKebutuhan();
+        document.getElementById('hitungBtn').addEventListener('click', (e) => { e.preventDefault(); hitungKebutuhan(); });
+        document.getElementById('luasLahan').addEventListener('input', hitungKebutuhan);
+        document.getElementById('dosisPerHa').addEventListener('input', hitungKebutuhan);
+        document.getElementById('weatherBlock').addEventListener('click', () => alert("🌤️ Cuaca Jakarta: Berawan, suhu 27°C. Kondisi baik untuk pemupukan."));
+        
+        // Alarm listeners
+        document.getElementById('setAlarmBtn').addEventListener('click', setAlarm);
+        document.getElementById('stopAlarmBtn').addEventListener('click', handleStopAlarm);
+        
+        // Defisiensi cards
+        document.querySelectorAll('.illustration-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const isNitrogen = card.getAttribute('data-def') === 'nitrogen';
+                if(isNitrogen) showInteractiveMessage("Defisiensi Nitrogen", "Gejala: daun menguning, pertumbuhan lambat. Solusi: Aplikasi NPK Mutiara 16-16-16 + pupuk urea.");
+                else showInteractiveMessage("Defisiensi Fosfor & Kalium", "Gejala: ujung daun coklat, buah kecil. Solusi: NPK Mutiara 12-10-20 + kalium sulfat.");
+            });
+        });
+        // Program items
+        document.querySelectorAll('.program-item').forEach(prog => {
+            prog.addEventListener('click', () => {
+                const type = prog.getAttribute('data-program');
+                if(type === 'vegetatif') showInteractiveMessage("Fase Vegetatif", "NPK Mutiara 16-16-16 dosis 150 kg/Ha. Aplikasi 7-14 HST.");
+                else if(type === 'generative') showInteractiveMessage("Fase Generative", "NPK Mutiara 12-10-20 + Kalsium. Memperkuat bunga & buah.");
+                else showInteractiveMessage("Pemupukan Berkelanjutan", "Dosis presisi berdasarkan uji tanah, konsultasi dengan ahli.");
+            });
+        });
+        // minta izin notifikasi di awal (opsional)
+        if (Notification.permission === "default") Notification.requestPermission();
+    });
+</script>
+</body>
+</html>
